@@ -1,0 +1,104 @@
+{
+  "number": 19,
+  "slug": "agent-authorization",
+  "title": "Authority Comes From the Server",
+  "goal": "Separate learner, instructor and service actions with issued capabilities and server-derived tenant scope.",
+  "port": 8298,
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Where does this API obtain the acting role?",
+      "options": [
+        "A server-issued token mapping",
+        "A client role field",
+        "A question prompt",
+        "A CSS label"
+      ],
+      "correct": 0,
+      "explanation": "A server-issued token mapping."
+    },
+    {
+      "id": "q2",
+      "question": "Can a learner alter a recorded grade?",
+      "options": [
+        "Always",
+        "No, only an in-scope instructor may grade",
+        "Only after refresh",
+        "Only with JSON"
+      ],
+      "correct": 1,
+      "explanation": "No, only an in-scope instructor may grade."
+    },
+    {
+      "id": "q3",
+      "question": "Can one blue learner read another blue learner's attempt?",
+      "options": [
+        "Always",
+        "Only after grading",
+        "No, learner ownership is checked too",
+        "Only with a UUID"
+      ],
+      "correct": 2,
+      "explanation": "No, learner ownership is checked too."
+    },
+    {
+      "id": "q4",
+      "question": "Can the blue instructor grade a green tenant's attempt?",
+      "options": [
+        "Yes",
+        "Only with score one",
+        "Only via Swagger",
+        "No, tenant scope still applies"
+      ],
+      "correct": 3,
+      "explanation": "No, tenant scope still applies."
+    },
+    {
+      "id": "q5",
+      "question": "What can the service capability access here?",
+      "options": [
+        "Every tenant",
+        "Service status, not learner attempts or grade changes",
+        "Every grade",
+        "Production login"
+      ],
+      "correct": 1,
+      "explanation": "Service status, not learner attempts or grade changes."
+    },
+    {
+      "id": "q6",
+      "question": "Does this local capability lab prove real-user identity?",
+      "options": [
+        "Yes",
+        "Only with long tokens",
+        "No, it uses privately issued fictional principals",
+        "Only with PostgreSQL"
+      ],
+      "correct": 2,
+      "explanation": "No, it uses privately issued fictional principals."
+    },
+    {
+      "id": "q7",
+      "question": "What should a stale grade revision cause?",
+      "options": [
+        "An explicit conflict",
+        "A silent overwrite",
+        "A duplicate update",
+        "A role upgrade"
+      ],
+      "correct": 0,
+      "explanation": "An explicit conflict."
+    }
+  ],
+  "knowledge": {
+    "about": "Chapter 19: Authority Comes From the Server. Separate learner, instructor and service actions with issued capabilities and server-derived tenant scope. Original partial v1.1 author-draft content; independent review pending. Local proofs are not production qualification.",
+    "concept": "Separate learner, instructor and service actions with issued capabilities and server-derived tenant scope. Keep the successful and adverse outcomes; explain the boundary.",
+    "architecture": "React supplied private token -> API -> hashed issued-principal mapping -> role + tenant + learner-owner check -> native MCP practice evidence / PostgreSQL scoped attempt.",
+    "patterns": "Authorization is independent of routing or client identity fields. Learners create/read their own attempts, instructors read/grade within their tenant, services read status only.",
+    "formulas": "allow = valid issued token AND allowed action AND tenant match AND owner match for learners. Grading uses an atomic expected revision; score is an instructor-assigned 0/1.",
+    "glossary": "Principal: server-mapped actor. Tenant: scope boundary. Ownership: learner's own row. Authorization: action admission, not proof of a real person's identity.",
+    "models": "New labs are deterministic retained reference/control contracts. Azure remains an explicit optional shared-baseline proposer, never authority or silent fallback.",
+    "code": "chapter_features.py wires the actual APIs. authorization.py maps issued identities and scoped rows. threat_boundary.py separates note data from execution authority; notes_mcp.py and evidence_agent.py run separately. job_commands.py persists intent; recovery_workflow.py/recovery_worker.py separate replay-safe orchestration from I/O.",
+    "tools": "Python, FastAPI, Pydantic, HTTPX, SQLAlchemy, PostgreSQL, native MCP, React, TypeScript, Vite, Docker Compose, pytest and Playwright. Chapter 21 actually uses Temporal server/worker/UI; earlier chapters' LangGraph is not needed here."
+  }
+}

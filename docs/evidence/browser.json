@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "chapter": 19,
+  "checks": [
+    "chapter-specific overview",
+    "actual learner grade denial and cross-tenant read denial",
+    "issued service scope and actual in-tenant instructor revision update",
+    "390px layout without document horizontal overflow",
+    "shared native-MCP baseline preserved",
+    "OpenAPI inventory matches actual endpoints and self-hosted Swagger works",
+    "specific concept flashcards and source explanations",
+    "seven distinct original questions graded"
+  ],
+  "page_errors": []
+}

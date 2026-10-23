@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "chapter": 19,
+  "checks": [
+    "actual learner/instructor/service permissions and native MCP original practice evidence",
+    "actual same-tenant owner and cross-tenant isolation; client identity fields rejected",
+    "actual instructor revisions; concurrent writes produce one 200 and one 409"
+  ],
+  "artifacts": {
+    "concurrent_grade_http_statuses": [
+      200,
+      409
+    ]
+  },
+  "recorded_at": "2026-10-22T16:58:26.598445+00:00"
+}
